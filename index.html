@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TruckParts Dubai — Pièces détachées pour camions lourds, importées depuis Dubaï. Livraison 48H au Cameroun." />
+  <title>TruckParts Dubai — Pièces Camions Certifiées OEM · Cameroun</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ========= BASE ========= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { background: #07080D; color: #F0F4FF; font-family: 'DM Sans', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    * { min-width: 0; }
+    img { max-width: 100%; height: auto; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0D1018; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#FF6B35,#FF3D57); border-radius: 3px; }
+
+    /* ========= FONTS ========= */
+    .bebas { font-family: 'Bebas Neue', sans-serif; letter-spacing: .04em; }
+    .raj   { font-family: 'Rajdhani', sans-serif; }
+
+    /* ========= ANIMATIONS ========= */
+    @keyframes ticker      { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    @keyframes brands      { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    @keyframes fadeUp      { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes shimmer     { from{background-position:-200% center} to{background-position:200% center} }
+    @keyframes countUp     { from{opacity:0;transform:translateY(12px) scale(.92)} to{opacity:1;transform:translateY(0) scale(1)} }
+    @keyframes borderPulse { 0%,100%{border-color:rgba(255,107,53,.2)} 50%{border-color:rgba(255,107,53,.7)} }
+    @keyframes pulseGlow   { 0%,100%{box-shadow:0 0 20px rgba(37,211,102,.4)} 50%{box-shadow:0 0 50px rgba(37,211,102,.7),0 0 0 14px rgba(37,211,102,.07)} }
+    @keyframes float       { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes cartSlide   { from{opacity:0;transform:translateX(16px)} to{opacity:1;transform:translateX(0)} }
+    @keyframes toastPop    { from{opacity:0;transform:translateX(-50%) translateY(60px)} to{opacity:1;transform:translateX(-50%) translateY(0)} }
+    @keyframes badgeBounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.55)} }
+    @keyframes menuSlide   { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ========= UTILITY CLASSES ========= */
+    .shimmer-text {
+      background: linear-gradient(90deg,#FF6B35,#FFAB40,#FF6B35);
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+    .grid-bg {
+      background-image: linear-gradient(rgba(255,107,53,.04) 1px,transparent 1px),
+                        linear-gradient(90deg,rgba(255,107,53,.04) 1px,transparent 1px);
+      background-size: 70px 70px;
+    }
+    .hero-float { animation: float 5s ease-in-out infinite; }
+    .wa-pulse   { animation: pulseGlow 3s ease-in-out infinite; }
+    .anim-fadeUp  { animation: fadeUp .7s ease forwards; }
+    .anim-countUp { animation: countUp .6s ease both; }
+
+    /* ========= NAV LINK ========= */
+    .nav-link {
+      color: rgba(255,255,255,.5); text-decoration: none;
+      font-family: 'Rajdhani',sans-serif; font-weight: 600; font-size: .88rem;
+      letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px;
+      border-radius: 8px; transition: all .2s; white-space: nowrap;
+    }
+    .nav-link:hover { color: #FF6B35; background: rgba(255,107,53,.08); }
+
+    /* ========= CARD HOVER ========= */
+    .card-hover { transition: all .35s; cursor: pointer; }
+    .card-hover:hover { transform: translateY(-6px); border-color: rgba(255,107,53,.3) !important; box-shadow: 0 25px 60px rgba(0,0,0,.5) !important; }
+    .img-zoom img { transition: transform .5s ease; }
+    .card-hover:hover .img-zoom img { transform: scale(1.07); }
+    .why-hover { transition: all .3s; }
+    .why-hover:hover { transform: translateY(-5px); border-color: rgba(255,107,53,.28) !important; }
+    .t-hover { transition: all .3s; }
+    .t-hover:hover { transform: translateY(-4px); border-color: rgba(255,107,53,.25) !important; }
+    .contact-row { transition: all .25s; }
+    .contact-row:hover { transform: translateX(4px); border-color: rgba(255,107,53,.25) !important; }
+    .btn-main { transition: all .25s; }
+    .btn-main:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(255,107,53,.5) !important; }
+    .btn-wa-lg { transition: all .3s; display:flex; align-items:center; justify-content:center; }
+    .btn-wa-lg:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(37,211,102,.45) !important; }
+    .step-i { transition: all .3s; }
+    .step-i:hover { transform: scale(1.08) rotate(4deg); border-color: rgba(255,107,53,.55) !important; }
+    .brand-chip { transition: all .3s; }
+    .brand-chip:hover { border-color: rgba(255,107,53,.4) !important; color: #FF6B35 !important; }
+
+    /* ========= MOBILE MENU ========= */
+    .mobile-menu-overlay { position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:998;backdrop-filter:blur(4px);animation:fadeUp .2s ease; }
+    .mobile-menu { position:fixed;top:0;left:0;right:0;background:#0D1018;border-bottom:1px solid rgba(255,107,53,.2);z-index:999;padding:80px 1.5rem 2rem;animation:menuSlide .3s ease; }
+    .mobile-menu a { display:block;padding:14px 0;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.05);transition:color .2s; }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover, .mobile-menu a.wa-link { color: #25D366; }
+    .mobile-menu a:not(.wa-link):hover { color: #FF6B35; }
+
+    /* ========= MISC ========= */
+    .ticker-track  { animation: ticker 25s linear infinite; }
+    .brands-track  { animation: brands 22s linear infinite; }
+    .border-pulse  { animation: borderPulse 2s ease-in-out infinite; }
+    .cart-slide    { animation: cartSlide .4s ease; }
+    .toast-pop     { animation: toastPop .35s ease; }
+    .badge-bounce  { animation: badgeBounce .35s ease; }
+
+    .grad-text {
+      background: linear-gradient(135deg,#FF6B35,#FFAB40);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .grad-text-price {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: .04em;
+      font-size: 1.8rem;
+      line-height: 1;
+      background: linear-gradient(135deg,#FF6B35,#FFAB40);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .outline-text {
+      -webkit-text-stroke: 1.5px rgba(240,244,255,.18);
+      color: transparent;
+    }
+
+    /* ========= FAQ ACCORDION ========= */
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+      padding: 0 1.3rem;
+      font-size: .84rem;
+      color: rgba(240,244,255,.5);
+      line-height: 1.7;
+    }
+    .faq-body.open {
+      max-height: 220px;
+      padding: 0 1.3rem 1.1rem;
+    }
+    .faq-icon { transition: transform .3s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-item.open .faq-q { color: #FF6B35; }
+    .faq-item.open { border-color: rgba(255,107,53,.3) !important; }
+
+    /* ========= FILTER CHIPS ========= */
+    .filter-chip { font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.83rem;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-radius:50px;cursor:pointer;border:none;background:#1C2233;color:rgba(240,244,255,.55);transition:all .2s;white-space:nowrap;flex-shrink:0; }
+    .filter-chip.active { background:linear-gradient(135deg,#FF6B35,#FF3D57);color:white;box-shadow:0 4px 14px rgba(255,107,53,.3); }
+
+    /* ========= IN CART BUTTON ========= */
+    .btn-add { width:100%;display:flex;align-items:center;justify-content:center;gap:7px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.25);color:#FF6B35;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;padding:11px 8px;border-radius:10px;cursor:pointer;transition:all .25s; }
+    .btn-add.in-cart { background:rgba(0,230,118,.1);border-color:rgba(0,230,118,.3);color:#00E676; }
+
+    /* ========= TOUCH DEVICES ========= */
+    @media (hover:none) {
+      .card-hover:hover { transform:none; border-color:rgba(255,107,53,.3) !important; }
+      .btn-main:active { transform:scale(.97); }
+      .btn-wa-lg:active { transform:scale(.97); }
+    }
+
+    /* ========= SCROLLBAR HIDE FOR FILTER ROW ========= */
+    .no-scrollbar::-webkit-scrollbar { display:none; }
+    .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- HEADER -->
+<!-- ============================================================ -->
+<header id="main-header" class="fixed top-0 left-0 right-0 z-[1000] transition-all duration-300"
+  style="background:rgba(7,8,13,.85);backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.05);">
+  <div class="max-w-[1400px] mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8" style="height:70px;">
+
+    <!-- LOGO -->
+    <a href="#hero" class="flex items-center gap-2 no-underline flex-shrink-0">
+      <div class="flex items-center justify-center rounded-[9px] flex-shrink-0" style="width:40px;height:40px;background:linear-gradient(135deg,#FF6B35,#FF3D57);box-shadow:0 4px 16px rgba(255,107,53,.4);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <div>
+        <div class="bebas text-[1.7rem] leading-none" style="color:#F0F4FF;">TRUCK<span style="color:#FF6B35;">PARTS</span></div>
+        <div class="raj hidden sm:block" style="font-size:.56rem;letter-spacing:.18em;color:rgba(255,255,255,.35);text-transform:uppercase;margin-top:-2px;font-weight:600;">Import Dubaï ✈</div>
+      </div>
+    </a>
+
+    <!-- DESKTOP NAV -->
+    <nav class="hidden lg:flex gap-0.5">
+      <a href="#catalogue" class="nav-link">Catalogue</a>
+      <a href="#whyus"     class="nav-link">Avantages</a>
+      <a href="#process"   class="nav-link">Commander</a>
+      <a href="#temoignages" class="nav-link">Avis</a>
+      <a href="#faq"       class="nav-link">FAQ</a>
+      <a href="#contact"   class="nav-link">Contact</a>
+    </nav>
+
+    <!-- RIGHT ACTIONS -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- WA Button (hidden on mobile) -->
+      <a href="https://wa.me/237654133947" target="_blank" rel="noreferrer" class="hidden sm:flex items-center gap-2 no-underline raj font-bold uppercase tracking-wider text-white rounded-lg transition-all duration-200 flex-shrink-0"
+        style="background:linear-gradient(135deg,#25D366,#128C7E);padding:9px 18px;font-size:.84rem;letter-spacing:.06em;box-shadow:0 4px 16px rgba(37,211,102,.3);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="white" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.534 5.853L0 24l6.335-1.521A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.945 9.945 0 01-5.33-1.44l-.38-.225-3.962.951.972-3.867-.248-.389A9.945 9.945 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        654 133 947
+      </a>
+
+      <!-- CART BUTTON -->
+      <button id="cart-btn" class="relative flex items-center justify-center rounded-[10px] transition-all duration-200 flex-shrink-0" style="width:44px;height:44px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:#F0F4FF;cursor:pointer;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span id="cart-badge" class="badge-bounce hidden absolute raj font-bold flex items-center justify-center text-white" style="top:-6px;right:-6px;background:linear-gradient(135deg,#FF6B35,#FF3D57);min-width:18px;height:18px;border-radius:10px;font-size:.68rem;padding:0 3px;"></span>
+      </button>
+
+      <!-- HAMBURGER (mobile/tablet) -->
+      <button id="hamburger" class="flex flex-col items-center justify-center gap-[5px] rounded-[9px] transition-all duration-200 flex-shrink-0 lg:hidden" style="width:40px;height:40px;padding:10px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);cursor:pointer;">
+        <span id="h1" class="block rounded-[1px] transition-all duration-300" style="height:2px;width:20px;background:#F0F4FF;"></span>
+        <span id="h2" class="block rounded-[1px] transition-all duration-300" style="height:2px;width:14px;background:#F0F4FF;margin-left:-6px;"></span>
+        <span id="h3" class="block rounded-[1px] transition-all duration-300" style="height:2px;width:20px;background:#F0F4FF;"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="menu-overlay" class="mobile-menu-overlay hidden" onclick="closeMenu()"></div>
+<div id="mobile-menu" class="mobile-menu hidden">
+  <a href="#catalogue"   onclick="closeMenu()">Catalogue</a>
+  <a href="#whyus"       onclick="closeMenu()">Avantages</a>
+  <a href="#process"     onclick="closeMenu()">Commander</a>
+  <a href="#temoignages" onclick="closeMenu()">Avis</a>
+  <a href="#faq"         onclick="closeMenu()">FAQ</a>
+  <a href="#contact"     onclick="closeMenu()">Contact</a>
+  <a href="https://wa.me/237654133947" target="_blank" rel="noreferrer" class="wa-link flex items-center gap-2.5" style="margin-top:1rem;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.534 5.853L0 24l6.335-1.521A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.945 9.945 0 01-5.33-1.44l-.38-.225-3.962.951.972-3.867-.248-.389A9.945 9.945 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    654 133 947
+  </a>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- TICKER -->
+<!-- ============================================================ -->
+<div class="overflow-hidden border-b" style="background:linear-gradient(90deg,#8B0000,#C0392B,#FF6B35,#FFAB40,#FF6B35,#C0392B,#8B0000);padding:9px 0;border-color:rgba(255,107,53,.2);margin-top:70px;">
+  <div class="ticker-track flex gap-10 w-max">
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">🚛 LIVRAISON EXPRESS 48H</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">✈️ IMPORT DIRECT DUBAÏ</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">🔩 PIÈCES CERTIFIÉES OEM</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">📞 WHATSAPP : 654 133 947</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">💰 PRIX COMPÉTITIFS</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">🇦🇪 QUALITÉ DUBAÏ</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">⚡ STOCK DISPONIBLE</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">🛡️ GARANTIE INCLUSE</div>
+    <!-- Duplicate for seamless loop -->
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">🚛 LIVRAISON EXPRESS 48H</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">✈️ IMPORT DIRECT DUBAÏ</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">🔩 PIÈCES CERTIFIÉES OEM</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">📞 WHATSAPP : 654 133 947</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">💰 PRIX COMPÉTITIFS</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">🇦🇪 QUALITÉ DUBAÏ</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">⚡ STOCK DISPONIBLE</div>
+    <div class="raj font-bold uppercase tracking-widest flex items-center gap-2 whitespace-nowrap" style="font-size:clamp(.68rem,.9vw,.82rem);color:#07080D;">🛡️ GARANTIE INCLUSE</div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- HERO -->
+<!-- ============================================================ -->
+<section id="hero" class="relative flex items-center overflow-hidden" style="min-height:100vh;">
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse 90% 80% at 80% 50%,rgba(255,107,53,.12),transparent 55%),radial-gradient(ellipse 50% 60% at 10% 90%,rgba(255,61,87,.08),transparent 50%),linear-gradient(180deg,#07080D,#0D1018);"></div>
+  <div class="grid-bg absolute inset-0" style="opacity:.5;"></div>
+
+  <div class="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+      <!-- LEFT -->
+      <div class="anim-fadeUp">
+        <div class="inline-flex items-center gap-2 raj font-bold uppercase mb-5 rounded-lg" style="background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.35);color:#FF6B35;padding:6px 14px;font-size:clamp(.7rem,.9vw,.78rem);letter-spacing:.1em;">
+          🇦🇪 Import Direct Dubaï — Voie Aérienne
+        </div>
+        <h1 class="bebas mb-5" style="font-size:clamp(3rem,9vw,6.5rem);line-height:.93;letter-spacing:.03em;">
+          <span class="block" style="color:#F0F4FF;">PIÈCES</span>
+          <span class="shimmer-text block">CAMIONS</span>
+          <span class="block outline-text">PREMIUM</span>
+        </h1>
+        <p class="mb-8" style="font-size:clamp(.88rem,1.5vw,1.05rem);color:rgba(240,244,255,.5);line-height:1.75;max-width:500px;">
+          Pièces détachées pour camions lourds importées directement depuis
+          <strong style="color:#FF6B35;">Dubaï</strong> par voie aérienne.
+          Qualité OEM garantie, livraison en
+          <strong style="color:#00C2FF;">48 heures</strong>.
+        </p>
+        <div class="flex flex-wrap gap-3 mb-8">
+          <a href="#catalogue" class="btn-main inline-flex items-center gap-2 no-underline raj font-bold uppercase text-white rounded-[10px]" style="background:linear-gradient(135deg,#FF6B35,#FF3D57);padding:13px 24px;font-size:clamp(.88rem,1.5vw,1rem);letter-spacing:.06em;box-shadow:0 4px 20px rgba(255,107,53,.4);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Catalogue
+          </a>
+          <a href="https://wa.me/237654133947" target="_blank" rel="noreferrer" class="btn-wa-lg no-underline raj font-bold uppercase text-white rounded-[10px]" style="background:linear-gradient(135deg,#25D366,#128C7E);padding:13px 24px;font-size:clamp(.88rem,1.5vw,1rem);letter-spacing:.06em;box-shadow:0 4px 16px rgba(37,211,102,.35);gap:9px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="white" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.534 5.853L0 24l6.335-1.521A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.945 9.945 0 01-5.33-1.44l-.38-.225-3.962.951.972-3.867-.248-.389A9.945 9.945 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Commander WA
+          </a>
+        </div>
+        <!-- STATS MINI GRID -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="text-center rounded-xl py-2.5 px-2" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);">
+            <div class="bebas grad-text" style="font-size:clamp(1.4rem,3vw,1.85rem);line-height:1;">500+</div>
+            <div class="raj font-semibold uppercase" style="font-size:clamp(.58rem,.7vw,.65rem);color:rgba(255,255,255,.35);letter-spacing:.06em;margin-top:3px;">Pièces en stock</div>
+          </div>
+          <div class="text-center rounded-xl py-2.5 px-2" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);">
+            <div class="bebas grad-text" style="font-size:clamp(1.4rem,3vw,1.85rem);line-height:1;">48H</div>
+            <div class="raj font-semibold uppercase" style="font-size:clamp(.58rem,.7vw,.65rem);color:rgba(255,255,255,.35);letter-spacing:.06em;margin-top:3px;">Délai livraison</div>
+          </div>
+          <div class="text-center rounded-xl py-2.5 px-2" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);">
+            <div class="bebas grad-text" style="font-size:clamp(1.4rem,3vw,1.85rem);line-height:1;">100%</div>
+            <div class="raj font-semibold uppercase" style="font-size:clamp(.58rem,.7vw,.65rem);color:rgba(255,255,255,.35);letter-spacing:.06em;margin-top:3px;">Certifiées OEM</div>
+          </div>
+          <div class="text-center rounded-xl py-2.5 px-2" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);">
+            <div class="bebas grad-text" style="font-size:clamp(1.4rem,3vw,1.85rem);line-height:1;">7j/7</div>
+            <div class="raj font-semibold uppercase" style="font-size:clamp(.58rem,.7vw,.65rem);color:rgba(255,255,255,.35);letter-spacing:.06em;margin-top:3px;">Support client</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT (hidden on mobile) -->
+      <div class="hero-float hidden sm:flex flex-col gap-5">
+        <div class="relative rounded-[18px] overflow-hidden" style="border:1px solid rgba(255,107,53,.2);box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 50px rgba(255,107,53,.08);">
+          <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=700&h=400&fit=crop" alt="Camion" class="w-full object-cover block" style="height:340px;" onerror="this.src='https://placehold.co/700x340/121620/FF6B35?text=Import+Dubai'" />
+          <div class="absolute inset-0" style="background:linear-gradient(135deg,rgba(255,107,53,.2),transparent 60%);"></div>
+          <div class="absolute bottom-4 left-4 flex items-center gap-2.5 rounded-xl px-4 py-2.5" style="background:rgba(7,8,13,.92);border:1px solid rgba(255,107,53,.3);backdrop-filter:blur(12px);">
+            <span style="font-size:1.4rem;">🇦🇪</span>
+            <div>
+              <div class="raj font-bold" style="font-size:.88rem;">Import Dubaï</div>
+              <div style="font-size:.66rem;color:rgba(255,255,255,.35);">Voie aérienne · Certifié OEM</div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="text-center rounded-[13px] py-3.5 px-3 transition-all duration-300" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+            <div style="font-size:1.3rem;margin-bottom:3px;">🚛</div>
+            <div class="raj font-semibold uppercase" style="font-size:.62rem;color:rgba(255,255,255,.35);letter-spacing:.07em;">Livraison</div>
+            <div class="raj font-bold" style="font-size:.9rem;color:#FF6B35;margin-top:2px;">48H</div>
+          </div>
+          <div class="text-center rounded-[13px] py-3.5 px-3 transition-all duration-300" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+            <div style="font-size:1.3rem;margin-bottom:3px;">✈️</div>
+            <div class="raj font-semibold uppercase" style="font-size:.62rem;color:rgba(255,255,255,.35);letter-spacing:.07em;">Import</div>
+            <div class="raj font-bold" style="font-size:.9rem;color:#FF6B35;margin-top:2px;">Dubaï 🇦🇪</div>
+          </div>
+          <div class="text-center rounded-[13px] py-3.5 px-3 transition-all duration-300" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+            <div style="font-size:1.3rem;margin-bottom:3px;">💯</div>
+            <div class="raj font-semibold uppercase" style="font-size:.62rem;color:rgba(255,255,255,.35);letter-spacing:.07em;">Certifié</div>
+            <div class="raj font-bold" style="font-size:.9rem;color:#FF6B35;margin-top:2px;">OEM</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- STATS BAND -->
+<!-- ============================================================ -->
+<div class="px-4 sm:px-6 lg:px-8 py-8" style="background:linear-gradient(90deg,rgba(255,107,53,.05),rgba(255,61,87,.05));border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);">
+  <div class="max-w-[1400px] mx-auto grid grid-cols-3 sm:grid-cols-6 gap-4">
+    <div class="text-center anim-countUp" style="animation-delay:0s;">
+      <div class="bebas grad-text" style="font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1;">500+</div>
+      <div class="raj font-semibold uppercase" style="font-size:clamp(.58rem,.7vw,.7rem);color:rgba(255,255,255,.35);letter-spacing:.08em;margin-top:3px;">Pièces en stock</div>
+    </div>
+    <div class="text-center anim-countUp" style="animation-delay:.08s;">
+      <div class="bebas grad-text" style="font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1;">48H</div>
+      <div class="raj font-semibold uppercase" style="font-size:clamp(.58rem,.7vw,.7rem);color:rgba(255,255,255,.35);letter-spacing:.08em;margin-top:3px;">Délai livraison</div>
+    </div>
+    <div class="text-center anim-countUp" style="animation-delay:.16s;">
+      <div class="bebas grad-text" style="font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1;">3 ANS</div>
+      <div class="raj font-semibold uppercase" style="font-size:clamp(.58rem,.7vw,.7rem);color:rgba(255,255,255,.35);letter-spacing:.08em;margin-top:3px;">D'expérience</div>
+    </div>
+    <div class="text-center anim-countUp" style="animation-delay:.24s;">
+      <div class="bebas grad-text" style="font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1;">100%</div>
+      <div class="raj font-semibold uppercase" style="font-size:clamp(.58rem,.7vw,.7rem);color:rgba(255,255,255,.35);letter-spacing:.08em;margin-top:3px;">Certifiées OEM</div>
+    </div>
+    <div class="text-center anim-countUp" style="animation-delay:.32s;">
+      <div class="bebas grad-text" style="font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1;">2000+</div>
+      <div class="raj font-semibold uppercase" style="font-size:clamp(.58rem,.7vw,.7rem);color:rgba(255,255,255,.35);letter-spacing:.08em;margin-top:3px;">Clients satisfaits</div>
+    </div>
+    <div class="text-center anim-countUp" style="animation-delay:.40s;">
+      <div class="bebas grad-text" style="font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1;">7j/7</div>
+      <div class="raj font-semibold uppercase" style="font-size:clamp(.58rem,.7vw,.7rem);color:rgba(255,255,255,.35);letter-spacing:.08em;margin-top:3px;">Support client</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- WHY US -->
+<!-- ============================================================ -->
+<section id="whyus" class="px-4 sm:px-6 lg:px-8" style="background:#0D1018;padding-top:clamp(4rem,8vw,7rem);padding-bottom:clamp(4rem,8vw,7rem);">
+  <div class="max-w-[1400px] mx-auto">
+    <div class="text-center mb-12">
+      <div class="flex items-center justify-center gap-2.5 mb-2">
+        <div style="height:1px;width:32px;background:linear-gradient(90deg,transparent,#FF6B35);"></div>
+        <span class="raj font-bold uppercase" style="color:#FF6B35;font-size:.72rem;letter-spacing:.18em;">Nos Atouts</span>
+        <div style="height:1px;width:32px;background:linear-gradient(90deg,#FF6B35,transparent);"></div>
+      </div>
+      <h2 class="bebas" style="font-size:clamp(2rem,5vw,3.8rem);line-height:1;letter-spacing:.03em;margin-bottom:.9rem;">Pourquoi Choisir <span style="color:#FF6B35;">TruckParts</span></h2>
+      <p style="color:rgba(255,255,255,.35);font-size:clamp(.85rem,1.2vw,1rem);max-width:520px;margin:0 auto;line-height:1.7;">Votre partenaire de confiance pour pièces détachées camions au Cameroun.</p>
+    </div>
+    <div class="grid gap-5" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));">
+      <!-- Card template repeated 6x -->
+      <div class="why-hover relative overflow-hidden rounded-2xl p-7" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+        <div class="absolute top-0 left-0 right-0" style="height:2px;background:linear-gradient(90deg,transparent,#FF6B35,transparent);"></div>
+        <div class="flex items-center justify-center rounded-[13px] mb-4" style="width:50px;height:50px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.22);font-size:1.4rem;">✈️</div>
+        <div class="raj font-bold mb-2" style="font-size:1.05rem;">Import Voie Aérienne</div>
+        <div style="font-size:.85rem;color:rgba(240,244,255,.45);line-height:1.65;">Pièces importées directement depuis Dubaï par avion cargo. Arrivée rapide sans délais maritimes.</div>
+      </div>
+      <div class="why-hover relative overflow-hidden rounded-2xl p-7" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+        <div class="absolute top-0 left-0 right-0" style="height:2px;background:linear-gradient(90deg,transparent,#00C2FF,transparent);"></div>
+        <div class="flex items-center justify-center rounded-[13px] mb-4" style="width:50px;height:50px;background:rgba(0,194,255,.1);border:1px solid rgba(0,194,255,.22);font-size:1.4rem;">🚛</div>
+        <div class="raj font-bold mb-2" style="font-size:1.05rem;">Livraison 48H Garantie</div>
+        <div style="font-size:.85rem;color:rgba(240,244,255,.45);line-height:1.65;">Après confirmation et paiement, votre colis en 48 heures maximum. Engagement tenu ou remboursé.</div>
+      </div>
+      <div class="why-hover relative overflow-hidden rounded-2xl p-7" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+        <div class="absolute top-0 left-0 right-0" style="height:2px;background:linear-gradient(90deg,transparent,#A855F7,transparent);"></div>
+        <div class="flex items-center justify-center rounded-[13px] mb-4" style="width:50px;height:50px;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.22);font-size:1.4rem;">🔩</div>
+        <div class="raj font-bold mb-2" style="font-size:1.05rem;">Pièces Certifiées OEM</div>
+        <div style="font-size:.85rem;color:rgba(240,244,255,.45);line-height:1.65;">Normes d'origine constructeur garanties. Compatibilité VOLVO, SCANIA, MAN et plus.</div>
+      </div>
+      <div class="why-hover relative overflow-hidden rounded-2xl p-7" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+        <div class="absolute top-0 left-0 right-0" style="height:2px;background:linear-gradient(90deg,transparent,#22C55E,transparent);"></div>
+        <div class="flex items-center justify-center rounded-[13px] mb-4" style="width:50px;height:50px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.22);font-size:1.4rem;">💰</div>
+        <div class="raj font-bold mb-2" style="font-size:1.05rem;">Prix Compétitifs</div>
+        <div style="font-size:.85rem;color:rgba(240,244,255,.45);line-height:1.65;">Grâce à l'importation directe, tarifs bien en dessous du marché local.</div>
+      </div>
+      <div class="why-hover relative overflow-hidden rounded-2xl p-7" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+        <div class="absolute top-0 left-0 right-0" style="height:2px;background:linear-gradient(90deg,transparent,#25D366,transparent);"></div>
+        <div class="flex items-center justify-center rounded-[13px] mb-4" style="width:50px;height:50px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.22);font-size:1.4rem;">📞</div>
+        <div class="raj font-bold mb-2" style="font-size:1.05rem;">Support WhatsApp 7j/7</div>
+        <div style="font-size:.85rem;color:rgba(240,244,255,.45);line-height:1.65;">Notre équipe répond de 7h à 20h tous les jours. Devis, disponibilité, suivi — tout via WhatsApp.</div>
+      </div>
+      <div class="why-hover relative overflow-hidden rounded-2xl p-7" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+        <div class="absolute top-0 left-0 right-0" style="height:2px;background:linear-gradient(90deg,transparent,#F59E0B,transparent);"></div>
+        <div class="flex items-center justify-center rounded-[13px] mb-4" style="width:50px;height:50px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.22);font-size:1.4rem;">🛡️</div>
+        <div class="raj font-bold mb-2" style="font-size:1.05rem;">Garantie &amp; Retours</div>
+        <div style="font-size:.85rem;color:rgba(240,244,255,.45);line-height:1.65;">Chaque pièce est couverte par une garantie. Retour et remplacement pris en charge en cas de problème.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- BRANDS -->
+<!-- ============================================================ -->
+<section class="py-12 sm:py-16 overflow-hidden" style="background:#07080D;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);">
+  <div class="text-center mb-10 px-4">
+    <div class="flex items-center justify-center gap-2.5 mb-2">
+      <div style="height:1px;width:32px;background:linear-gradient(90deg,transparent,#FF6B35);"></div>
+      <span class="raj font-bold uppercase" style="color:#FF6B35;font-size:.72rem;letter-spacing:.18em;">Compatibilité</span>
+      <div style="height:1px;width:32px;background:linear-gradient(90deg,#FF6B35,transparent);"></div>
+    </div>
+    <h2 class="bebas" style="font-size:clamp(2rem,5vw,3.8rem);line-height:1;letter-spacing:.03em;">Marques <span style="color:#FF6B35;">Compatibles</span></h2>
+  </div>
+  <div class="overflow-hidden">
+    <div class="brands-track flex gap-5 w-max py-2">
+      <!-- brands x2 for seamless loop -->
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>VOLVO</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>SCANIA</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>MAN TGX</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>MERCEDES</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>DAF XF</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>IVECO</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>RENAULT</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>ISUZU</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>HINO</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>FUSO</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>FORD</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>SINO TRUCK</div>
+      <!-- duplicate -->
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>VOLVO</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>SCANIA</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>MAN TGX</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>MERCEDES</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>DAF XF</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>IVECO</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>RENAULT</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>ISUZU</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>HINO</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>FUSO</div>
+      <div class="brand-chip flex items-center gap-2 rounded-full px-5 py-2.5 raj font-bold text-sm tracking-wider flex-shrink-0" style="background:#161B26;border:1px solid rgba(255,255,255,.07);color:rgba(240,244,255,.65);"><span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF6B35,#FF3D57);flex-shrink:0;display:inline-block;"></span>SINO TRUCK</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- CATALOGUE -->
+<!-- ============================================================ -->
+<section id="catalogue" class="px-4 sm:px-6 lg:px-8" style="background:#0D1018;padding-top:clamp(4rem,8vw,7rem);padding-bottom:clamp(4rem,8vw,7rem);">
+  <div class="max-w-[1400px] mx-auto">
+    <div class="text-center mb-10">
+      <div class="flex items-center justify-center gap-2.5 mb-2">
+        <div style="height:1px;width:32px;background:linear-gradient(90deg,transparent,#FF6B35);"></div>
+        <span class="raj font-bold uppercase" style="color:#FF6B35;font-size:.72rem;letter-spacing:.18em;">Notre Stock</span>
+        <div style="height:1px;width:32px;background:linear-gradient(90deg,#FF6B35,transparent);"></div>
+      </div>
+      <h2 class="bebas" style="font-size:clamp(2rem,5vw,3.8rem);line-height:1;letter-spacing:.03em;margin-bottom:.9rem;">Catalogue <span style="color:#FF6B35;">Pièces</span></h2>
+      <p style="color:rgba(255,255,255,.35);font-size:clamp(.85rem,1.2vw,1rem);max-width:520px;margin:0 auto;line-height:1.7;">Plus de 500 références — importées, certifiées, livrées en 48H.</p>
+    </div>
+
+    <!-- FILTER CHIPS -->
+    <div class="flex gap-2 overflow-x-auto sm:justify-center mb-10 pb-2 no-scrollbar" id="filter-row">
+      <button class="filter-chip active" data-cat="all" onclick="filterCat(this,'all')">🔍 Tout voir</button>
+      <button class="filter-chip" data-cat="moteur"       onclick="filterCat(this,'moteur')">🔩 Moteur</button>
+      <button class="filter-chip" data-cat="freinage"     onclick="filterCat(this,'freinage')">🛑 Freinage</button>
+      <button class="filter-chip" data-cat="transmission" onclick="filterCat(this,'transmission')">⚙️ Transmission</button>
+      <button class="filter-chip" data-cat="suspension"   onclick="filterCat(this,'suspension')">🔧 Suspension</button>
+      <button class="filter-chip" data-cat="electrique"   onclick="filterCat(this,'electrique')">⚡ Électrique</button>
+      <button class="filter-chip" data-cat="carrosserie"  onclick="filterCat(this,'carrosserie')">🔨 Carrosserie</button>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div id="product-grid" class="grid gap-5" style="grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));"></div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- PROMO BANNER -->
+<!-- ============================================================ -->
+<section id="promo" class="relative overflow-hidden px-4 sm:px-6 lg:px-8" style="background:linear-gradient(135deg,#110300,#200800,#110300);padding-top:clamp(4rem,8vw,7rem);padding-bottom:clamp(4rem,8vw,7rem);">
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse 80% 100% at 50% 50%,rgba(255,107,53,.12),transparent 70%);"></div>
+  <div class="grid-bg absolute inset-0" style="opacity:.6;"></div>
+  <div class="relative z-10 max-w-[860px] mx-auto text-center">
+    <div class="inline-block raj font-bold uppercase rounded-lg mb-5" style="background:rgba(255,171,64,.1);border:1px solid rgba(255,171,64,.35);color:#FFAB40;padding:6px 16px;font-size:.75rem;letter-spacing:.18em;">
+      ⚡ Offre Spéciale du Moment
+    </div>
+    <h2 class="bebas mb-5" style="font-size:clamp(2.6rem,7vw,6rem);line-height:.95;letter-spacing:.04em;">
+      <span style="color:#F0F4FF;">−15% Sur Toutes<br>Les </span>
+      <span class="grad-text">Pièces Moteur</span>
+    </h2>
+    <p class="mb-8" style="color:rgba(240,244,255,.5);font-size:clamp(.88rem,1.5vw,1.05rem);line-height:1.7;">
+      Mentionnez le code <strong class="raj" style="color:#FFAB40;font-size:1.1em;">MOTEUR15</strong> lors de votre commande.
+    </p>
+    <div class="flex justify-center gap-4 mb-10 flex-wrap">
+      <div class="border-pulse text-center rounded-2xl py-3.5 px-5 min-w-[80px]" style="background:rgba(0,0,0,.45);border:1px solid rgba(255,107,53,.3);">
+        <div class="bebas" id="c-h" style="font-size:clamp(2rem,5vw,2.8rem);color:#FF6B35;line-height:1;">23</div>
+        <div class="raj font-semibold uppercase" style="font-size:.66rem;color:rgba(255,255,255,.35);letter-spacing:.12em;margin-top:2px;">Heures</div>
+      </div>
+      <div class="border-pulse text-center rounded-2xl py-3.5 px-5 min-w-[80px]" style="background:rgba(0,0,0,.45);border:1px solid rgba(255,107,53,.3);">
+        <div class="bebas" id="c-m" style="font-size:clamp(2rem,5vw,2.8rem);color:#FF6B35;line-height:1;">59</div>
+        <div class="raj font-semibold uppercase" style="font-size:.66rem;color:rgba(255,255,255,.35);letter-spacing:.12em;margin-top:2px;">Minutes</div>
+      </div>
+      <div class="border-pulse text-center rounded-2xl py-3.5 px-5 min-w-[80px]" style="background:rgba(0,0,0,.45);border:1px solid rgba(255,107,53,.3);">
+        <div class="bebas" id="c-s" style="font-size:clamp(2rem,5vw,2.8rem);color:#FF6B35;line-height:1;">45</div>
+        <div class="raj font-semibold uppercase" style="font-size:.66rem;color:rgba(255,255,255,.35);letter-spacing:.12em;margin-top:2px;">Secondes</div>
+      </div>
+    </div>
+    <a href="https://wa.me/237654133947?text=Bonjour%2C%20je%20veux%20profiter%20de%20l'offre%20MOTEUR15" target="_blank" rel="noreferrer"
+      class="btn-main btn-wa-lg inline-flex items-center gap-3 no-underline raj font-bold uppercase text-white rounded-xl"
+      style="background:linear-gradient(135deg,#FF6B35,#FF3D57);padding:15px 32px;font-size:clamp(.95rem,1.5vw,1.1rem);letter-spacing:.06em;box-shadow:0 6px 30px rgba(255,107,53,.45);">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="white" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.534 5.853L0 24l6.335-1.521A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.945 9.945 0 01-5.33-1.44l-.38-.225-3.962.951.972-3.867-.248-.389A9.945 9.945 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Profiter de l'Offre
+    </a>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- PROCESS -->
+<!-- ============================================================ -->
+<section id="process" class="px-4 sm:px-6 lg:px-8" style="background:#07080D;padding-top:clamp(4rem,8vw,7rem);padding-bottom:clamp(4rem,8vw,7rem);">
+  <div class="max-w-[1400px] mx-auto">
+    <div class="text-center mb-16">
+      <div class="flex items-center justify-center gap-2.5 mb-2">
+        <div style="height:1px;width:32px;background:linear-gradient(90deg,transparent,#FF6B35);"></div>
+        <span class="raj font-bold uppercase" style="color:#FF6B35;font-size:.72rem;letter-spacing:.18em;">Simple &amp; Rapide</span>
+        <div style="height:1px;width:32px;background:linear-gradient(90deg,#FF6B35,transparent);"></div>
+      </div>
+      <h2 class="bebas" style="font-size:clamp(2rem,5vw,3.8rem);line-height:1;letter-spacing:.03em;margin-bottom:.9rem;">Comment <span style="color:#FF6B35;">Commander</span></h2>
+      <p style="color:rgba(255,255,255,.35);font-size:clamp(.85rem,1.2vw,1rem);max-width:520px;margin:0 auto;line-height:1.7;">En 4 étapes simples, recevez vos pièces en moins de 48 heures.</p>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-4">
+      <div class="text-center anim-fadeUp" style="animation-delay:0s;">
+        <div class="step-i relative flex items-center justify-center rounded-full mx-auto mb-5 cursor-default" style="width:82px;height:82px;background:#1C2233;border:2px solid rgba(255,107,53,.25);font-size:2rem;">
+          🛒
+          <div class="bebas absolute flex items-center justify-center text-white rounded-full" style="top:-7px;right:-7px;width:24px;height:24px;background:linear-gradient(135deg,#FF6B35,#FF3D57);font-size:.8rem;">1</div>
+        </div>
+        <div class="raj font-bold mb-2" style="font-size:clamp(.95rem,1.5vw,1.05rem);">Choisissez vos pièces</div>
+        <div style="font-size:clamp(.78rem,1.1vw,.85rem);color:rgba(240,244,255,.45);line-height:1.65;">Parcourez le catalogue, ajoutez vos pièces. Filtrez par catégorie.</div>
+      </div>
+      <div class="text-center anim-fadeUp" style="animation-delay:.1s;">
+        <div class="step-i relative flex items-center justify-center rounded-full mx-auto mb-5 cursor-default" style="width:82px;height:82px;background:#1C2233;border:2px solid rgba(255,107,53,.25);font-size:2rem;">
+          📋
+          <div class="bebas absolute flex items-center justify-center text-white rounded-full" style="top:-7px;right:-7px;width:24px;height:24px;background:linear-gradient(135deg,#FF6B35,#FF3D57);font-size:.8rem;">2</div>
+        </div>
+        <div class="raj font-bold mb-2" style="font-size:clamp(.95rem,1.5vw,1.05rem);">Récapitulatif panier</div>
+        <div style="font-size:clamp(.78rem,1.1vw,.85rem);color:rgba(240,244,255,.45);line-height:1.65;">Consultez votre panier, ajustez les quantités, vérifiez le total.</div>
+      </div>
+      <div class="text-center anim-fadeUp" style="animation-delay:.2s;">
+        <div class="step-i relative flex items-center justify-center rounded-full mx-auto mb-5 cursor-default" style="width:82px;height:82px;background:#1C2233;border:2px solid rgba(255,107,53,.25);font-size:2rem;">
+          💬
+          <div class="bebas absolute flex items-center justify-center text-white rounded-full" style="top:-7px;right:-7px;width:24px;height:24px;background:linear-gradient(135deg,#FF6B35,#FF3D57);font-size:.8rem;">3</div>
+        </div>
+        <div class="raj font-bold mb-2" style="font-size:clamp(.95rem,1.5vw,1.05rem);">Commande WhatsApp</div>
+        <div style="font-size:clamp(.78rem,1.1vw,.85rem);color:rgba(240,244,255,.45);line-height:1.65;">Cliquez "Passer la commande" — un message pré-rempli est généré automatiquement.</div>
+      </div>
+      <div class="text-center anim-fadeUp" style="animation-delay:.3s;">
+        <div class="step-i relative flex items-center justify-center rounded-full mx-auto mb-5 cursor-default" style="width:82px;height:82px;background:#1C2233;border:2px solid rgba(255,107,53,.25);font-size:2rem;">
+          🚚
+          <div class="bebas absolute flex items-center justify-center text-white rounded-full" style="top:-7px;right:-7px;width:24px;height:24px;background:linear-gradient(135deg,#FF6B35,#FF3D57);font-size:.8rem;">4</div>
+        </div>
+        <div class="raj font-bold mb-2" style="font-size:clamp(.95rem,1.5vw,1.05rem);">Livraison en 48H</div>
+        <div style="font-size:clamp(.78rem,1.1vw,.85rem);color:rgba(240,244,255,.45);line-height:1.65;">Après confirmation et paiement, livraison garantie en 48 heures.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- TESTIMONIALS -->
+<!-- ============================================================ -->
+<section id="temoignages" class="px-4 sm:px-6 lg:px-8" style="background:#0D1018;padding-top:clamp(4rem,8vw,7rem);padding-bottom:clamp(4rem,8vw,7rem);">
+  <div class="max-w-[1400px] mx-auto">
+    <div class="text-center mb-12">
+      <div class="flex items-center justify-center gap-2.5 mb-2">
+        <div style="height:1px;width:32px;background:linear-gradient(90deg,transparent,#FF6B35);"></div>
+        <span class="raj font-bold uppercase" style="color:#FF6B35;font-size:.72rem;letter-spacing:.18em;">Ils Nous Font Confiance</span>
+        <div style="height:1px;width:32px;background:linear-gradient(90deg,#FF6B35,transparent);"></div>
+      </div>
+      <h2 class="bebas" style="font-size:clamp(2rem,5vw,3.8rem);line-height:1;letter-spacing:.03em;margin-bottom:.9rem;">Avis de Nos <span style="color:#FF6B35;">Clients</span></h2>
+      <p style="color:rgba(255,255,255,.35);font-size:clamp(.85rem,1.2vw,1rem);max-width:520px;margin:0 auto;line-height:1.7;">Des transporteurs et mécaniciens satisfaits à travers tout le Cameroun.</p>
+    </div>
+    <div class="grid gap-5" style="grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));">
+      <div class="t-hover relative overflow-hidden rounded-[18px] p-7" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+        <div class="bebas absolute" style="right:16px;top:8px;font-size:6rem;color:rgba(255,107,53,.05);line-height:1;pointer-events:none;">"</div>
+        <div class="flex gap-0.5 mb-3">★★★★★</div>
+        <p class="italic mb-5" style="font-size:.88rem;color:rgba(240,244,255,.6);line-height:1.7;">"J'ai commandé un kit embrayage complet pour mon SCANIA. Livré en 44h, pièce d'origine, aucun problème d'installation. Je recommande fortement !"</p>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center justify-center rounded-full flex-shrink-0 bebas text-white" style="width:42px;height:42px;background:linear-gradient(135deg,#FF6B35,#FF6B3588);font-size:1.1rem;">JN</div>
+          <div><div class="raj font-bold" style="font-size:.9rem;">Jean-Marie Nkomo</div><div style="font-size:.68rem;color:rgba(255,255,255,.35);">Transporteur, Douala</div></div>
+        </div>
+      </div>
+      <div class="t-hover relative overflow-hidden rounded-[18px] p-7" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+        <div class="bebas absolute" style="right:16px;top:8px;font-size:6rem;color:rgba(255,107,53,.05);line-height:1;pointer-events:none;">"</div>
+        <div class="flex gap-0.5 mb-3">★★★★★</div>
+        <p class="italic mb-5" style="font-size:.88rem;color:rgba(240,244,255,.6);line-height:1.7;">"Les prix sont vraiment imbattables comparé aux boutiques locales. Et la qualité est là ! Mon alternateur 24V tourne parfaitement depuis 8 mois."</p>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center justify-center rounded-full flex-shrink-0 bebas text-white" style="width:42px;height:42px;background:linear-gradient(135deg,#00C2FF,#00C2FF88);font-size:1.1rem;">PB</div>
+          <div><div class="raj font-bold" style="font-size:.9rem;">Pierre Biyong</div><div style="font-size:.68rem;color:rgba(255,255,255,.35);">Mécanicien, Yaoundé</div></div>
+        </div>
+      </div>
+      <div class="t-hover relative overflow-hidden rounded-[18px] p-7" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+        <div class="bebas absolute" style="right:16px;top:8px;font-size:6rem;color:rgba(255,107,53,.05);line-height:1;pointer-events:none;">"</div>
+        <div class="flex gap-0.5 mb-3">★★★★★</div>
+        <p class="italic mb-5" style="font-size:.88rem;color:rgba(240,244,255,.6);line-height:1.7;">"Service client très réactif sur WhatsApp. J'avais un doute sur la compatibilité — réponse en moins de 10 minutes, pièce correcte."</p>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center justify-center rounded-full flex-shrink-0 bebas text-white" style="width:42px;height:42px;background:linear-gradient(135deg,#A855F7,#A855F788);font-size:1.1rem;">AM</div>
+          <div><div class="raj font-bold" style="font-size:.9rem;">Alain Mbarga</div><div style="font-size:.68rem;color:rgba(255,255,255,.35);">Flotte Transport, Bafoussam</div></div>
+        </div>
+      </div>
+      <div class="t-hover relative overflow-hidden rounded-[18px] p-7" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+        <div class="bebas absolute" style="right:16px;top:8px;font-size:6rem;color:rgba(255,107,53,.05);line-height:1;pointer-events:none;">"</div>
+        <div class="flex gap-0.5 mb-3">★★★★★</div>
+        <p class="italic mb-5" style="font-size:.88rem;color:rgba(240,244,255,.6);line-height:1.7;">"J'avais besoin d'une boîte de vitesses en urgence. Commande à 18h, livraison le lendemain à 14h. Mon camion retourné sur la route en 24h !"</p>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center justify-center rounded-full flex-shrink-0 bebas text-white" style="width:42px;height:42px;background:linear-gradient(135deg,#22C55E,#22C55E88);font-size:1.1rem;">CK</div>
+          <div><div class="raj font-bold" style="font-size:.9rem;">Christophe Kamga</div><div style="font-size:.68rem;color:rgba(255,255,255,.35);">Transport longue distance</div></div>
+        </div>
+      </div>
+      <div class="t-hover relative overflow-hidden rounded-[18px] p-7" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+        <div class="bebas absolute" style="right:16px;top:8px;font-size:6rem;color:rgba(255,107,53,.05);line-height:1;pointer-events:none;">"</div>
+        <div class="flex gap-0.5 mb-3">★★★★★</div>
+        <p class="italic mb-5" style="font-size:.88rem;color:rgba(240,244,255,.6);line-height:1.7;">"Ça fait 2 ans que je commande ici pour tous mes camions VOLVO. Jamais une pièce défectueuse, toujours la référence exacte."</p>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center justify-center rounded-full flex-shrink-0 bebas text-white" style="width:42px;height:42px;background:linear-gradient(135deg,#F59E0B,#F59E0B88);font-size:1.1rem;">ES</div>
+          <div><div class="raj font-bold" style="font-size:.9rem;">Emmanuel Soh</div><div style="font-size:.68rem;color:rgba(255,255,255,.35);">Gérant garage, Ngaoundéré</div></div>
+        </div>
+      </div>
+      <div class="t-hover relative overflow-hidden rounded-[18px] p-7" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+        <div class="bebas absolute" style="right:16px;top:8px;font-size:6rem;color:rgba(255,107,53,.05);line-height:1;pointer-events:none;">"</div>
+        <div class="flex gap-0.5 mb-3">★★★★★</div>
+        <p class="italic mb-5" style="font-size:.88rem;color:rgba(240,244,255,.6);line-height:1.7;">"Les disques de frein sont OEM qualité. Le process de commande via WhatsApp est super simple. Service impeccable !"</p>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center justify-center rounded-full flex-shrink-0 bebas text-white" style="width:42px;height:42px;background:linear-gradient(135deg,#EF4444,#EF444488);font-size:1.1rem;">RF</div>
+          <div><div class="raj font-bold" style="font-size:.9rem;">Roger Fouda</div><div style="font-size:.68rem;color:rgba(255,255,255,.35);">Chauffeur routier, Bertoua</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- FAQ -->
+<!-- ============================================================ -->
+<section id="faq" class="px-4 sm:px-6 lg:px-8" style="background:#07080D;padding-top:clamp(4rem,8vw,7rem);padding-bottom:clamp(4rem,8vw,7rem);">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="text-center mb-12">
+      <div class="flex items-center justify-center gap-2.5 mb-2">
+        <div style="height:1px;width:32px;background:linear-gradient(90deg,transparent,#FF6B35);"></div>
+        <span class="raj font-bold uppercase" style="color:#FF6B35;font-size:.72rem;letter-spacing:.18em;">Questions Fréquentes</span>
+        <div style="height:1px;width:32px;background:linear-gradient(90deg,#FF6B35,transparent);"></div>
+      </div>
+      <h2 class="bebas" style="font-size:clamp(2rem,5vw,3.8rem);line-height:1;letter-spacing:.03em;">FAQ — <span style="color:#FF6B35;">Vos Questions</span></h2>
+    </div>
+    <div class="grid gap-3" style="grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));">
+      <div class="faq-item rounded-[13px] overflow-hidden cursor-pointer transition-all duration-300" style="background:#161B26;border:1px solid rgba(255,255,255,.07);" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between gap-4 p-4 sm:p-5">
+          <span class="faq-q raj font-bold flex-1" style="font-size:clamp(.88rem,1.2vw,.95rem);">Comment passer une commande ?</span>
+          <div class="faq-icon flex items-center justify-center rounded-lg flex-shrink-0" style="width:26px;height:26px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.2);color:#FF6B35;font-size:1.1rem;">+</div>
+        </div>
+        <div class="faq-body">Ajoutez les pièces souhaitées à votre panier, cliquez sur « Passer la commande ». Un message WhatsApp pré-rempli est généré automatiquement. Envoyez-le au 654 133 947 et notre équipe traite votre commande dans l'heure.</div>
+      </div>
+      <div class="faq-item rounded-[13px] overflow-hidden cursor-pointer transition-all duration-300" style="background:#161B26;border:1px solid rgba(255,255,255,.07);" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between gap-4 p-4 sm:p-5">
+          <span class="faq-q raj font-bold flex-1" style="font-size:clamp(.88rem,1.2vw,.95rem);">Quel est le délai de livraison ?</span>
+          <div class="faq-icon flex items-center justify-center rounded-lg flex-shrink-0" style="width:26px;height:26px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.2);color:#FF6B35;font-size:1.1rem;">+</div>
+        </div>
+        <div class="faq-body">Nous garantissons la livraison en 48 heures après confirmation de votre commande et réception du paiement. Pour Yaoundé et Douala, un délai de 24h est souvent possible.</div>
+      </div>
+      <div class="faq-item rounded-[13px] overflow-hidden cursor-pointer transition-all duration-300" style="background:#161B26;border:1px solid rgba(255,255,255,.07);" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between gap-4 p-4 sm:p-5">
+          <span class="faq-q raj font-bold flex-1" style="font-size:clamp(.88rem,1.2vw,.95rem);">Les pièces sont-elles d'origine OEM ?</span>
+          <div class="faq-icon flex items-center justify-center rounded-lg flex-shrink-0" style="width:26px;height:26px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.2);color:#FF6B35;font-size:1.1rem;">+</div>
+        </div>
+        <div class="faq-body">Oui. Nous importons exclusivement des pièces certifiées OEM ou des pièces aftermarket de haute qualité équivalente. Chaque pièce est vérifiée avant expédition depuis Dubaï.</div>
+      </div>
+      <div class="faq-item rounded-[13px] overflow-hidden cursor-pointer transition-all duration-300" style="background:#161B26;border:1px solid rgba(255,255,255,.07);" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between gap-4 p-4 sm:p-5">
+          <span class="faq-q raj font-bold flex-1" style="font-size:clamp(.88rem,1.2vw,.95rem);">Quels modes de paiement acceptez-vous ?</span>
+          <div class="faq-icon flex items-center justify-center rounded-lg flex-shrink-0" style="width:26px;height:26px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.2);color:#FF6B35;font-size:1.1rem;">+</div>
+        </div>
+        <div class="faq-body">Nous acceptons Orange Money, MTN Mobile Money et virements bancaires. Le paiement s'effectue lors de la confirmation de commande sur WhatsApp.</div>
+      </div>
+      <div class="faq-item rounded-[13px] overflow-hidden cursor-pointer transition-all duration-300" style="background:#161B26;border:1px solid rgba(255,255,255,.07);" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between gap-4 p-4 sm:p-5">
+          <span class="faq-q raj font-bold flex-1" style="font-size:clamp(.88rem,1.2vw,.95rem);">Puis-je retourner une pièce ?</span>
+          <div class="faq-icon flex items-center justify-center rounded-lg flex-shrink-0" style="width:26px;height:26px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.2);color:#FF6B35;font-size:1.1rem;">+</div>
+        </div>
+        <div class="faq-body">Oui. Si une pièce ne correspond pas ou présente un défaut, nous prenons en charge le retour et le remplacement sous 7 jours suivant la réception. Contactez-nous sur WhatsApp.</div>
+      </div>
+      <div class="faq-item rounded-[13px] overflow-hidden cursor-pointer transition-all duration-300" style="background:#161B26;border:1px solid rgba(255,255,255,.07);" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between gap-4 p-4 sm:p-5">
+          <span class="faq-q raj font-bold flex-1" style="font-size:clamp(.88rem,1.2vw,.95rem);">Livrez-vous dans tout le Cameroun ?</span>
+          <div class="faq-icon flex items-center justify-center rounded-lg flex-shrink-0" style="width:26px;height:26px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.2);color:#FF6B35;font-size:1.1rem;">+</div>
+        </div>
+        <div class="faq-body">Oui, tout le territoire camerounais. Yaoundé et Douala bénéficient du délai le plus court (24-48h). Pour les villes éloignées, comptez 48-72h maximum.</div>
+      </div>
+      <div class="faq-item rounded-[13px] overflow-hidden cursor-pointer transition-all duration-300" style="background:#161B26;border:1px solid rgba(255,255,255,.07);" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between gap-4 p-4 sm:p-5">
+          <span class="faq-q raj font-bold flex-1" style="font-size:clamp(.88rem,1.2vw,.95rem);">Comment connaître ma référence ?</span>
+          <div class="faq-icon flex items-center justify-center rounded-lg flex-shrink-0" style="width:26px;height:26px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.2);color:#FF6B35;font-size:1.1rem;">+</div>
+        </div>
+        <div class="faq-body">Envoyez la photo de votre ancienne pièce ou le numéro de châssis sur WhatsApp. Notre équipe technique identifie gratuitement la bonne référence pour vous.</div>
+      </div>
+      <div class="faq-item rounded-[13px] overflow-hidden cursor-pointer transition-all duration-300" style="background:#161B26;border:1px solid rgba(255,255,255,.07);" onclick="toggleFaq(this)">
+        <div class="flex items-center justify-between gap-4 p-4 sm:p-5">
+          <span class="faq-q raj font-bold flex-1" style="font-size:clamp(.88rem,1.2vw,.95rem);">Quelle garantie sur les pièces ?</span>
+          <div class="faq-icon flex items-center justify-center rounded-lg flex-shrink-0" style="width:26px;height:26px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.2);color:#FF6B35;font-size:1.1rem;">+</div>
+        </div>
+        <div class="faq-body">Garantie de 3 à 6 mois selon la catégorie. En cas de défaillance prématurée dans des conditions normales d'utilisation, nous remplaçons la pièce sans frais supplémentaires.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- CONTACT -->
+<!-- ============================================================ -->
+<section id="contact" class="relative overflow-hidden px-4 sm:px-6 lg:px-8" style="background:#0D1018;padding-top:clamp(4rem,8vw,7rem);padding-bottom:clamp(4rem,8vw,7rem);">
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse 60% 80% at 100% 100%,rgba(255,107,53,.06),transparent 60%);"></div>
+  <div class="relative z-10 max-w-[1400px] mx-auto">
+    <div class="text-center mb-12">
+      <div class="flex items-center justify-center gap-2.5 mb-2">
+        <div style="height:1px;width:32px;background:linear-gradient(90deg,transparent,#FF6B35);"></div>
+        <span class="raj font-bold uppercase" style="color:#FF6B35;font-size:.72rem;letter-spacing:.18em;">Commandez Maintenant</span>
+        <div style="height:1px;width:32px;background:linear-gradient(90deg,#FF6B35,transparent);"></div>
+      </div>
+      <h2 class="bebas" style="font-size:clamp(2rem,5vw,3.8rem);line-height:1;letter-spacing:.03em;">Commander en <span style="color:#25D366;">2 Clics</span></h2>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+      <!-- COORDS -->
+      <div>
+        <h3 class="bebas mb-3" style="font-size:clamp(2rem,4vw,2.6rem);letter-spacing:.03em;">Nos <span style="color:#FF6B35;">Coordonnées</span></h3>
+        <p class="mb-6" style="color:rgba(240,244,255,.45);font-size:.9rem;line-height:1.7;">Disponibles 7j/7 de 7h à 20h pour répondre à vos questions, devis et commandes.</p>
+        <div class="contact-row flex items-center gap-4 rounded-[13px] p-4 mb-2.5" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+          <div class="flex items-center justify-center rounded-[11px] flex-shrink-0" style="width:42px;height:42px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.22);font-size:1.2rem;">📱</div>
+          <div><div class="raj font-semibold uppercase" style="font-size:.66rem;color:rgba(255,255,255,.35);letter-spacing:.1em;">WhatsApp &amp; Orange</div><div class="raj font-bold" style="font-size:1rem;margin-top:1px;">654 133 947</div></div>
+        </div>
+        <div class="contact-row flex items-center gap-4 rounded-[13px] p-4 mb-2.5" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+          <div class="flex items-center justify-center rounded-[11px] flex-shrink-0" style="width:42px;height:42px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.22);font-size:1.2rem;">📍</div>
+          <div><div class="raj font-semibold uppercase" style="font-size:.66rem;color:rgba(255,255,255,.35);letter-spacing:.1em;">Zone de couverture</div><div class="raj font-bold" style="font-size:1rem;margin-top:1px;">Tout le Cameroun</div></div>
+        </div>
+        <div class="contact-row flex items-center gap-4 rounded-[13px] p-4 mb-2.5" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+          <div class="flex items-center justify-center rounded-[11px] flex-shrink-0" style="width:42px;height:42px;background:rgba(0,194,255,.1);border:1px solid rgba(0,194,255,.22);font-size:1.2rem;">⏰</div>
+          <div><div class="raj font-semibold uppercase" style="font-size:.66rem;color:rgba(255,255,255,.35);letter-spacing:.1em;">Horaires</div><div class="raj font-bold" style="font-size:1rem;margin-top:1px;">Lun–Dim · 7h00 – 20h00</div></div>
+        </div>
+        <div class="contact-row flex items-center gap-4 rounded-[13px] p-4" style="background:#161B26;border:1px solid rgba(255,255,255,.07);">
+          <div class="flex items-center justify-center rounded-[11px] flex-shrink-0" style="width:42px;height:42px;background:rgba(255,171,64,.1);border:1px solid rgba(255,171,64,.22);font-size:1.2rem;">✈️</div>
+          <div><div class="raj font-semibold uppercase" style="font-size:.66rem;color:rgba(255,255,255,.35);letter-spacing:.1em;">Import depuis</div><div class="raj font-bold" style="font-size:1rem;margin-top:1px;">Dubaï 🇦🇪</div></div>
+        </div>
+      </div>
+      <!-- WA PANEL -->
+      <div class="rounded-[20px] p-6 sm:p-10" style="background:linear-gradient(135deg,rgba(37,211,102,.07),rgba(18,140,126,.04));border:1px solid rgba(37,211,102,.18);">
+        <div style="font-size:2rem;margin-bottom:.8rem;">💬</div>
+        <div class="raj font-bold mb-2" style="font-size:1.15rem;">Passer une Commande WhatsApp</div>
+        <div class="mb-7" style="font-size:.85rem;color:rgba(240,244,255,.45);line-height:1.65;">Ajoutez vos pièces au panier et cliquez ci-dessous. Votre commande sera envoyée directement sur WhatsApp.</div>
+        <a href="https://wa.me/237654133947" target="_blank" rel="noreferrer" class="btn-wa-lg no-underline raj font-bold uppercase text-white rounded-[13px] mb-5 block" style="background:linear-gradient(135deg,#25D366,#128C7E);padding:15px;font-size:1rem;letter-spacing:.06em;box-shadow:0 6px 25px rgba(37,211,102,.3);gap:11px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.534 5.853L0 24l6.335-1.521A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.945 9.945 0 01-5.33-1.44l-.38-.225-3.962.951.972-3.867-.248-.389A9.945 9.945 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          WhatsApp : 654 133 947
+        </a>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="text-center rounded-[10px] p-3" style="background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07);">
+            <div style="font-size:1.3rem;margin-bottom:3px;">🚛</div>
+            <div class="raj font-semibold uppercase" style="font-size:.65rem;color:rgba(255,255,255,.35);letter-spacing:.06em;">48H Livraison</div>
+          </div>
+          <div class="text-center rounded-[10px] p-3" style="background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07);">
+            <div style="font-size:1.3rem;margin-bottom:3px;">✅</div>
+            <div class="raj font-semibold uppercase" style="font-size:.65rem;color:rgba(255,255,255,.35);letter-spacing:.06em;">Certifié OEM</div>
+          </div>
+          <div class="text-center rounded-[10px] p-3" style="background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07);">
+            <div style="font-size:1.3rem;margin-bottom:3px;">💰</div>
+            <div class="raj font-semibold uppercase" style="font-size:.65rem;color:rgba(255,255,255,.35);letter-spacing:.06em;">Meilleur prix</div>
+          </div>
+          <div class="text-center rounded-[10px] p-3" style="background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07);">
+            <div style="font-size:1.3rem;margin-bottom:3px;">🔄</div>
+            <div class="raj font-semibold uppercase" style="font-size:.65rem;color:rgba(255,255,255,.35);letter-spacing:.06em;">Garantie retour</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<footer style="background:#050608;border-top:1px solid rgba(255,255,255,.07);">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+      <div class="col-span-2 lg:col-span-1">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="flex items-center justify-center rounded-lg" style="width:33px;height:33px;background:linear-gradient(135deg,#FF6B35,#FF3D57);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div class="bebas text-2xl leading-none">TRUCK<span style="color:#FF6B35;">PARTS</span></div>
+        </div>
+        <p class="mb-5" style="font-size:.82rem;color:rgba(240,244,255,.3);line-height:1.7;max-width:260px;">Spécialiste en pièces détachées pour camions lourds, importées directement depuis Dubaï.</p>
+        <a href="https://wa.me/237654133947" target="_blank" rel="noreferrer" class="inline-flex items-center justify-center rounded-[9px] no-underline text-white" style="width:36px;height:36px;background:#25D366;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.534 5.853L0 24l6.335-1.521A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.945 9.945 0 01-5.33-1.44l-.38-.225-3.962.951.972-3.867-.248-.389A9.945 9.945 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        </a>
+      </div>
+      <div>
+        <div class="raj font-bold uppercase mb-4" style="color:#FF6B35;font-size:.76rem;letter-spacing:.12em;">Navigation</div>
+        <ul class="list-none flex flex-col gap-1.5">
+          <li><a href="#hero"         class="footer-link" style="font-size:.83rem;color:rgba(240,244,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF6B35'" onmouseout="this.style.color='rgba(240,244,255,.35)'">Accueil</a></li>
+          <li><a href="#catalogue"    class="footer-link" style="font-size:.83rem;color:rgba(240,244,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF6B35'" onmouseout="this.style.color='rgba(240,244,255,.35)'">Catalogue</a></li>
+          <li><a href="#whyus"        class="footer-link" style="font-size:.83rem;color:rgba(240,244,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF6B35'" onmouseout="this.style.color='rgba(240,244,255,.35)'">Avantages</a></li>
+          <li><a href="#process"      class="footer-link" style="font-size:.83rem;color:rgba(240,244,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF6B35'" onmouseout="this.style.color='rgba(240,244,255,.35)'">Commander</a></li>
+          <li><a href="#temoignages"  class="footer-link" style="font-size:.83rem;color:rgba(240,244,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF6B35'" onmouseout="this.style.color='rgba(240,244,255,.35)'">Avis</a></li>
+          <li><a href="#faq"          class="footer-link" style="font-size:.83rem;color:rgba(240,244,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF6B35'" onmouseout="this.style.color='rgba(240,244,255,.35)'">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="raj font-bold uppercase mb-4" style="color:#FF6B35;font-size:.76rem;letter-spacing:.12em;">Catégories</div>
+        <ul class="list-none flex flex-col gap-1.5">
+          <li><a href="#catalogue" style="font-size:.83rem;color:rgba(240,244,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF6B35'" onmouseout="this.style.color='rgba(240,244,255,.35)'">🔩 Moteur</a></li>
+          <li><a href="#catalogue" style="font-size:.83rem;color:rgba(240,244,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF6B35'" onmouseout="this.style.color='rgba(240,244,255,.35)'">🛑 Freinage</a></li>
+          <li><a href="#catalogue" style="font-size:.83rem;color:rgba(240,244,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF6B35'" onmouseout="this.style.color='rgba(240,244,255,.35)'">⚙️ Transmission</a></li>
+          <li><a href="#catalogue" style="font-size:.83rem;color:rgba(240,244,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF6B35'" onmouseout="this.style.color='rgba(240,244,255,.35)'">🔧 Suspension</a></li>
+          <li><a href="#catalogue" style="font-size:.83rem;color:rgba(240,244,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF6B35'" onmouseout="this.style.color='rgba(240,244,255,.35)'">⚡ Électrique</a></li>
+          <li><a href="#catalogue" style="font-size:.83rem;color:rgba(240,244,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF6B35'" onmouseout="this.style.color='rgba(240,244,255,.35)'">🔨 Carrosserie</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="raj font-bold uppercase mb-4" style="color:#FF6B35;font-size:.76rem;letter-spacing:.12em;">Contact</div>
+        <ul class="list-none flex flex-col gap-1.5">
+          <li><a href="https://wa.me/237654133947" style="font-size:.83rem;color:rgba(240,244,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF6B35'" onmouseout="this.style.color='rgba(240,244,255,.35)'">📱 WhatsApp</a></li>
+          <li><span style="font-size:.83rem;color:rgba(240,244,255,.35);">📍 Yaoundé, CMR</span></li>
+          <li><span style="font-size:.83rem;color:rgba(240,244,255,.35);">⏰ 7h–20h (7j/7)</span></li>
+          <li><span style="font-size:.83rem;color:rgba(240,244,255,.35);">✈️ Import Dubaï</span></li>
+          <li><span style="font-size:.83rem;color:rgba(240,244,255,.35);">🛡️ Garantie pièces</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-between items-center gap-2 pt-5" style="border-top:1px solid rgba(255,255,255,.07);">
+      <div style="font-size:.76rem;color:rgba(240,244,255,.2);">© 2025 <span style="color:#FF6B35;">TruckParts Dubai</span> · Cameroun</div>
+      <div style="font-size:.76rem;color:rgba(240,244,255,.2);">Import Dubaï 🇦🇪 · 48H 🚛</div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============================================================ -->
+<!-- CART PANEL -->
+<!-- ============================================================ -->
+<div id="cart-overlay" class="hidden fixed inset-0 z-[2000]" style="background:rgba(0,0,0,.8);backdrop-filter:blur(5px);" onclick="closeCart()"></div>
+<div id="cart-panel" class="hidden fixed top-0 right-0 bottom-0 z-[2001] flex flex-col cart-slide" style="width:420px;max-width:100vw;background:#161B26;border-left:1px solid rgba(255,107,53,.18);">
+  <div class="flex items-center justify-between p-5 flex-shrink-0" style="border-bottom:1px solid rgba(255,255,255,.07);">
+    <div>
+      <div class="bebas text-2xl" style="letter-spacing:.04em;">🛒 Mon Panier</div>
+      <div id="cart-count-label" class="raj font-semibold" style="font-size:.72rem;color:rgba(255,255,255,.35);margin-top:1px;">0 article(s)</div>
+    </div>
+    <button onclick="closeCart()" class="flex items-center justify-center rounded-lg transition-all duration-200" style="width:36px;height:36px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:#F0F4FF;cursor:pointer;font-size:.95rem;">✕</button>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto p-4 sm:p-5" style="-webkit-overflow-scrolling:touch;"></div>
+  <div id="cart-footer" class="hidden flex-shrink-0 p-5" style="border-top:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.3);">
+    <div class="flex justify-between items-baseline mb-1.5">
+      <div class="raj font-bold uppercase" style="font-size:.82rem;color:rgba(255,255,255,.35);letter-spacing:.1em;">Total</div>
+      <div id="cart-total" class="bebas grad-text" style="font-size:1.85rem;line-height:1;"></div>
+    </div>
+    <div class="text-center mb-3.5" style="font-size:.72rem;color:rgba(255,255,255,.35);">🚛 Livraison <strong style="color:#FF6B35;">gratuite</strong> · Délai <strong style="color:#FF6B35;">48H</strong></div>
+    <button onclick="sendWhatsAppOrder()" class="btn-wa-lg w-full raj font-bold uppercase text-white rounded-[13px] cursor-pointer" style="background:linear-gradient(135deg,#25D366,#128C7E);padding:13px;font-size:1rem;letter-spacing:.06em;border:none;box-shadow:0 6px 25px rgba(37,211,102,.25);gap:11px;">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="white" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.534 5.853L0 24l6.335-1.521A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.945 9.945 0 01-5.33-1.44l-.38-.225-3.962.951.972-3.867-.248-.389A9.945 9.945 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Passer la commande WA
+    </button>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- TOAST -->
+<!-- ============================================================ -->
+<div id="toast" class="hidden fixed z-[3000] raj font-bold flex items-center gap-2 rounded-[11px] toast-pop" style="bottom:5rem;left:50%;transform:translateX(-50%);background:#1C2233;border:1px solid rgba(255,107,53,.35);padding:12px 20px;font-size:.9rem;box-shadow:0 15px 50px rgba(0,0,0,.65);white-space:nowrap;max-width:90vw;"></div>
+
+
+<!-- ============================================================ -->
+<!-- WA FLOAT BUTTON -->
+<!-- ============================================================ -->
+<a href="https://wa.me/237654133947" target="_blank" rel="noreferrer" id="wa-float" class="wa-pulse fixed flex items-center justify-center rounded-full no-underline" style="bottom:1.5rem;right:1.5rem;z-index:900;width:56px;height:56px;background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 6px 25px rgba(37,211,102,.5);transition:transform .3s;"
+  onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform=''">
+  <svg width="27" height="27" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.534 5.853L0 24l6.335-1.521A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.945 9.945 0 01-5.33-1.44l-.38-.225-3.962.951.972-3.867-.248-.389A9.945 9.945 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+
+<!-- ============================================================ -->
+<!-- JAVASCRIPT -->
+<!-- ============================================================ -->
+<script>
+/* ====== PRODUCTS DATA ====== */
+const PRODUCTS = [
+  { id:1,  name:"Filtre à Huile Moteur",      ref:"FHM-001", price:15000,  cat:"moteur",       badge:"hot",     badgeTxt:"Bestseller",  stars:5, img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=320&fit=crop", desc:"Compatible IVECO, DAF, MAN — OEM" },
+  { id:2,  name:"Disque de Frein Avant",       ref:"DFA-012", price:45000,  cat:"freinage",     badge:"new",     badgeTxt:"Nouveau",     stars:5, img:"https://images.unsplash.com/photo-1625231338373-a15fbff0d02a?w=500&h=320&fit=crop", desc:"Haute résistance, origine Dubaï" },
+  { id:3,  name:"Alternateur 24V 120A",        ref:"ALT-024", price:85000,  cat:"electrique",   badge:"hot",     badgeTxt:"Top Vente",   stars:4, img:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=500&h=320&fit=crop", desc:"SCANIA, VOLVO, MERCEDES" },
+  { id:4,  name:"Kit Embrayage Complet",       ref:"KEC-008", price:120000, cat:"transmission", badge:"promo",   badgeTxt:"−15%",        stars:5, img:"https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=500&h=320&fit=crop", desc:"Disque + plateau + butée" },
+  { id:5,  name:"Amortisseur Avant Cab",       ref:"AMO-055", price:35000,  cat:"suspension",   badge:null,      badgeTxt:null,          stars:4, img:"https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=500&h=320&fit=crop", desc:"Paire avant, toutes marques" },
+  { id:6,  name:"Injecteur Diesel CR",         ref:"INJ-033", price:75000,  cat:"moteur",       badge:"premium", badgeTxt:"Certifié",    stars:5, img:"https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=500&h=320&fit=crop", desc:"Haute pression — origine OEM" },
+  { id:7,  name:"Plaquettes de Frein ×4",      ref:"PFA-022", price:22000,  cat:"freinage",     badge:null,      badgeTxt:null,          stars:4, img:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=500&h=320&fit=crop", desc:"Jeu complet 4 plaquettes" },
+  { id:8,  name:"Batterie 12V 180Ah",          ref:"BAT-180", price:55000,  cat:"electrique",   badge:"new",     badgeTxt:"Nouveau",     stars:5, img:"https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=320&fit=crop", desc:"Longue durée, démarrage garanti" },
+  { id:9,  name:"Boîte de Vitesses BVM",       ref:"BVM-016", price:350000, cat:"transmission", badge:"premium", badgeTxt:"Premium",     stars:5, img:"https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=500&h=320&fit=crop", desc:"Reconditionnée — garantie 6 mois" },
+  { id:10, name:"Barre Stabilisatrice",        ref:"BST-041", price:28000,  cat:"suspension",   badge:null,      badgeTxt:null,          stars:4, img:"https://images.unsplash.com/photo-1591293836027-e05b48473b67?w=500&h=320&fit=crop", desc:"Anti-roulis avant, renforcé" },
+  { id:11, name:"Radiateur Eau Moteur",        ref:"RAD-019", price:95000,  cat:"moteur",       badge:"hot",     badgeTxt:"Stock limité",stars:4, img:"https://images.unsplash.com/photo-1596073419667-9d77d59f033f?w=500&h=320&fit=crop", desc:"Aluminium renforcé, anti-fuite" },
+  { id:12, name:"Démarreur 24V 5KW",           ref:"DEM-024", price:48000,  cat:"electrique",   badge:"hot",     badgeTxt:"Top Vente",   stars:5, img:"https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=500&h=320&fit=crop", desc:"Moteurs Diesel 6-8L" },
+  { id:13, name:"Turbocompresseur GT25",       ref:"TUR-011", price:180000, cat:"moteur",       badge:"premium", badgeTxt:"Premium",     stars:5, img:"https://images.unsplash.com/photo-1504222490345-c075b626de3b?w=500&h=320&fit=crop", desc:"Recon certifié — garantie 1 an" },
+  { id:14, name:"Câble Embrayage Renforcé",    ref:"CAB-031", price:18000,  cat:"transmission", badge:null,      badgeTxt:null,          stars:4, img:"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=500&h=320&fit=crop", desc:"Acier renforcé anti-rupture" },
+  { id:15, name:"Pare-choc Avant Acier",       ref:"PAR-064", price:65000,  cat:"carrosserie",  badge:"new",     badgeTxt:"Nouveau",     stars:5, img:"https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=500&h=320&fit=crop", desc:"Acier galvanisé, universel" },
+  { id:16, name:"Ressort de Suspension",       ref:"RES-028", price:32000,  cat:"suspension",   badge:null,      badgeTxt:null,          stars:4, img:"https://images.unsplash.com/photo-1611836262831-e11a8e72efad?w=500&h=320&fit=crop", desc:"Charge lourde, certifié" },
+  { id:17, name:"Rétroviseur Électrique G.",   ref:"RET-052", price:25000,  cat:"carrosserie",  badge:null,      badgeTxt:null,          stars:4, img:"https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=500&h=320&fit=crop", desc:"Électrique, chauffant, universel" },
+  { id:18, name:"Filtre à Air Premium",        ref:"FAM-007", price:12000,  cat:"moteur",       badge:null,      badgeTxt:null,          stars:4, img:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=500&h=320&fit=crop", desc:"Filtration haute performance" },
+];
+
+const CAT_LABELS = {
+  moteur:"🔩 Moteur", freinage:"🛑 Freinage", transmission:"⚙️ Transmission",
+  suspension:"🔧 Suspension", electrique:"⚡ Électrique", carrosserie:"🔨 Carrosserie",
+};
+
+const BADGE_STYLES = {
+  hot:     { bg:"linear-gradient(135deg,#FF3D57,#8B0000)", color:"white"   },
+  new:     { bg:"linear-gradient(135deg,#00C2FF,#0055CC)", color:"white"   },
+  promo:   { bg:"linear-gradient(135deg,#FF6B35,#FF3D57)", color:"white"   },
+  premium: { bg:"linear-gradient(135deg,#FFD700,#D4891A)", color:"#07080D" },
+};
+
+/* ====== CART STATE ====== */
+let cart = [];
+let toastTimer = null;
+
+/* ====== HEADER SCROLL ====== */
+const header = document.getElementById('main-header');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    header.style.background = 'rgba(7,8,13,.97)';
+    header.style.borderBottomColor = 'rgba(255,107,53,.2)';
+    header.style.boxShadow = '0 8px 40px rgba(0,0,0,.6)';
+  } else {
+    header.style.background = 'rgba(7,8,13,.85)';
+    header.style.borderBottomColor = 'rgba(255,255,255,.05)';
+    header.style.boxShadow = 'none';
+  }
+});
+
+/* ====== HAMBURGER ====== */
+let menuOpen = false;
+function toggleMenu() {
+  menuOpen = !menuOpen;
+  const overlay = document.getElementById('menu-overlay');
+  const menu    = document.getElementById('mobile-menu');
+  const h1 = document.getElementById('h1');
+  const h2 = document.getElementById('h2');
+  const h3 = document.getElementById('h3');
+  if (menuOpen) {
+    overlay.classList.remove('hidden');
+    menu.classList.remove('hidden');
+    h1.style.transform = 'rotate(45deg) translate(5px,5px)';
+    h1.style.background = '#FF6B35';
+    h2.style.background = 'transparent';
+    h3.style.transform = 'rotate(-45deg) translate(5px,-5px)';
+    h3.style.background = '#FF6B35';
+  } else { closeMenu(); }
+}
+function closeMenu() {
+  menuOpen = false;
+  document.getElementById('menu-overlay').classList.add('hidden');
+  document.getElementById('mobile-menu').classList.add('hidden');
+  const h1 = document.getElementById('h1');
+  const h2 = document.getElementById('h2');
+  const h3 = document.getElementById('h3');
+  h1.style.transform = ''; h1.style.background = '#F0F4FF';
+  h2.style.background = '#F0F4FF';
+  h3.style.transform = ''; h3.style.background = '#F0F4FF';
+}
+document.getElementById('hamburger').addEventListener('click', toggleMenu);
+
+/* ====== COUNTDOWN ====== */
+let cH=23, cM=59, cS=45;
+function tick() {
+  cS--;
+  if(cS<0){cS=59;cM--;}
+  if(cM<0){cM=59;cH--;}
+  if(cH<0){cH=23;cM=59;cS=59;}
+  document.getElementById('c-h').textContent = String(cH).padStart(2,'0');
+  document.getElementById('c-m').textContent = String(cM).padStart(2,'0');
+  document.getElementById('c-s').textContent = String(cS).padStart(2,'0');
+}
+setInterval(tick, 1000);
+
+/* ====== RENDER PRODUCTS ====== */
+function renderProducts(filter) {
+  const grid = document.getElementById('product-grid');
+  const list = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
+  grid.innerHTML = list.map((p, i) => {
+    const inCart = cart.find(c => c.id === p.id);
+    const badge  = p.badge ? BADGE_STYLES[p.badge] : null;
+    const stars  = [1,2,3,4,5].map(s =>
+      `<span style="color:${s<=p.stars?'#FFAB40':'rgba(255,255,255,.14)'}">★</span>`
+    ).join('');
+    return `
+      <div class="card-hover rounded-[18px] overflow-hidden" style="background:#161B26;border:1px solid rgba(255,255,255,.07);animation:fadeUp .5s ease ${i*.04}s both;">
+        <div class="img-zoom relative overflow-hidden" style="height:210px;background:#121620;">
+          <img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.src='https://placehold.co/500x210/121620/FF6B35?text=${encodeURIComponent(p.name)}'"/>
+          <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(7,8,13,.75),transparent 55%);"></div>
+          ${badge ? `<div class="absolute raj font-bold uppercase" style="top:12px;left:12px;z-index:2;background:${badge.bg};color:${badge.color};font-size:.65rem;letter-spacing:.08em;padding:4px 11px;border-radius:6px;">${p.badgeTxt}</div>` : ''}
+          <div class="absolute raj font-bold uppercase" style="top:12px;right:12px;background:rgba(0,230,118,.12);border:1px solid rgba(0,230,118,.3);color:#00E676;font-size:.62rem;letter-spacing:.1em;padding:3px 9px;border-radius:6px;">✓ Stock</div>
+        </div>
+        <div style="padding:1.1rem;">
+          <div class="raj font-semibold uppercase" style="color:#FF6B35;font-size:.64rem;letter-spacing:.12em;margin-bottom:5px;">${CAT_LABELS[p.cat]}</div>
+          <div class="raj font-bold" style="font-size:1.08rem;line-height:1.25;margin-bottom:4px;">${p.name}</div>
+          <div style="font-size:.72rem;color:rgba(255,255,255,.35);margin-bottom:9px;">Réf: ${p.ref} · ${p.desc}</div>
+          <div class="flex gap-0.5">${stars}</div>
+          <div class="flex items-baseline justify-between" style="margin:10px 0;">
+            <div class="grad-text-price">${p.price.toLocaleString('fr-FR')}</div>
+            <div class="raj font-semibold" style="font-size:.72rem;color:rgba(255,255,255,.35);">FCFA</div>
+          </div>
+          <button class="btn-add ${inCart ? 'in-cart' : ''}" onclick="addToCart(${p.id})">
+            ${inCart
+              ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Dans le panier (${inCart.qty})`
+              : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Ajouter au panier`
+            }
+          </button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* ====== FILTER ====== */
+let currentFilter = 'all';
+function filterCat(btn, cat) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+/* ====== CART ====== */
+function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const ex = cart.find(i => i.id === id);
+  if (ex) { ex.qty++; } else { cart.push({...p, qty:1}); }
+  updateCartBadge();
+  renderProducts(currentFilter);
+  showToast(`✅ ${p.name} ajouté !`);
+}
+function changeQty(id, delta) {
+  const idx = cart.findIndex(i => i.id === id);
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCartBadge();
+  renderCartPanel();
+  renderProducts(currentFilter);
+}
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCartBadge();
+  renderCartPanel();
+  renderProducts(currentFilter);
+}
+function updateCartBadge() {
+  const count = cart.reduce((s,i) => s+i.qty, 0);
+  const badge = document.getElementById('cart-badge');
+  if (count > 0) {
+    badge.textContent = count;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+}
+function openCart() {
+  document.getElementById('cart-overlay').classList.remove('hidden');
+  document.getElementById('cart-panel').classList.remove('hidden');
+  renderCartPanel();
+}
+function closeCart() {
+  document.getElementById('cart-overlay').classList.add('hidden');
+  document.getElementById('cart-panel').classList.add('hidden');
+}
+document.getElementById('cart-btn').addEventListener('click', openCart);
+
+function renderCartPanel() {
+  const itemsEl  = document.getElementById('cart-items');
+  const totalEl  = document.getElementById('cart-total');
+  const footerEl = document.getElementById('cart-footer');
+  const countEl  = document.getElementById('cart-count-label');
+  const total    = cart.reduce((s,i) => s+i.price*i.qty, 0);
+  const count    = cart.reduce((s,i) => s+i.qty, 0);
+  countEl.textContent = `${count} article(s)`;
+  if (cart.length === 0) {
+    footerEl.classList.add('hidden');
+    itemsEl.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;color:rgba(240,244,255,.2);text-align:center;">
+      <div style="font-size:3rem;">🛒</div>
+      <div class="raj" style="font-weight:700;font-size:.95rem;">Votre panier est vide</div>
+      <div style="font-size:.78rem;">Ajoutez des pièces depuis le catalogue</div>
+    </div>`;
+    return;
+  }
+  footerEl.classList.remove('hidden');
+  totalEl.textContent = total.toLocaleString('fr-FR') + ' FCFA';
+  itemsEl.innerHTML = cart.map(item => `
+    <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);">
+      <img src="${item.img}" alt="${item.name}" style="width:64px;height:64px;border-radius:9px;object-fit:cover;border:1px solid rgba(255,255,255,.07);flex-shrink:0;background:#121620;" onerror="this.src='https://placehold.co/64x64/121620/FF6B35?text=P'"/>
+      <div style="flex:1;min-width:0;">
+        <div class="raj" style="font-weight:700;font-size:.95rem;line-height:1.2;">${item.name}</div>
+        <div style="font-size:.68rem;color:rgba(255,255,255,.35);margin-top:2px;">${item.ref}</div>
+        <div class="bebas grad-text" style="font-size:1.1rem;margin-top:3px;line-height:1;">${(item.price*item.qty).toLocaleString('fr-FR')} FCFA</div>
+        <div style="display:flex;align-items:center;gap:7px;margin-top:7px;">
+          <button onclick="changeQty(${item.id},-1)" style="width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:#F0F4FF;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;">−</button>
+          <button onclick="changeQty(${item.id},1)"  style="width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:#F0F4FF;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;">+</button>
+          <span class="raj" style="font-weight:700;font-size:.9rem;min-width:18px;text-align:center;">${item.qty}</span>
+          <span style="font-size:.66rem;color:rgba(255,255,255,.35);margin-left:3px;">× ${item.price.toLocaleString('fr-FR')}</span>
+        </div>
+      </div>
+      <button onclick="removeFromCart(${item.id})" style="background:none;border:none;color:rgba(240,244,255,.2);cursor:pointer;padding:4px;font-size:.82rem;transition:color .2s;align-self:flex-start;margin-top:2px;" onmouseover="this.style.color='#FF3D57'" onmouseout="this.style.color='rgba(240,244,255,.2)'">✕</button>
+    </div>`).join('');
+}
+
+/* ====== WHATSAPP ORDER ====== */
+function sendWhatsAppOrder() {
+  if (!cart.length) return;
+  const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
+  let msg = "🛒 *COMMANDE — TruckParts Dubai*\n\n━━━━━━━━━━━━━━━━━━━━\n";
+  cart.forEach((item,idx) => {
+    msg += `${idx+1}. *${item.name}*\n   Réf: ${item.ref}\n   Qté: ${item.qty} × ${item.price.toLocaleString('fr-FR')} FCFA\n   ➤ ${(item.price*item.qty).toLocaleString('fr-FR')} FCFA\n\n`;
+  });
+  msg += `━━━━━━━━━━━━━━━━━━━━\n💰 *TOTAL : ${total.toLocaleString('fr-FR')} FCFA*\n\n🚛 Livraison sous 48H\n📍 Merci de confirmer votre adresse de livraison.`;
+  window.open("https://wa.me/237654133947?text=" + encodeURIComponent(msg), "_blank");
+}
+
+/* ====== TOAST ====== */
+function showToast(msg) {
+  clearTimeout(toastTimer);
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.remove('hidden');
+  toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+}
+
+/* ====== FAQ ====== */
+function toggleFaq(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => {
+    f.classList.remove('open');
+    f.querySelector('.faq-body').classList.remove('open');
+  });
+  if (!isOpen) {
+    el.classList.add('open');
+    el.querySelector('.faq-body').classList.add('open');
+  }
+}
+
+/* ====== MOBILE CART FULLSCREEN ====== */
+function adjustCartWidth() {
+  const panel = document.getElementById('cart-panel');
+  if (window.innerWidth < 480) { panel.style.width = '100vw'; }
+  else { panel.style.width = '420px'; }
+}
+window.addEventListener('resize', adjustCartWidth);
+adjustCartWidth();
+
+/* ====== INIT ====== */
+renderProducts('all');
+</script>
+</body>
+</html>
